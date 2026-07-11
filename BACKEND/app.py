@@ -104,7 +104,7 @@ def withdraw():
         raw_amount = request.form.get('amount', '').strip()
 
         if not raw_amount:
-            flash('Please enter an amount.', 'danger')
+            flash('Amount is required', 'danger')
             return render_template('withdraw.html', customer=customer)
 
         try:
@@ -114,12 +114,12 @@ def withdraw():
             return render_template('withdraw.html', customer=customer)
 
         if amount <= 0:
-            flash('Amount must be greater than zero.', 'danger')
+            flash('Amount must be greater than zero', 'danger')
             return render_template('withdraw.html', customer=customer)
 
         fresh_customer = get_customer_by_id(customer_id)
         if amount > fresh_customer['balance']:
-            flash('Insufficient funds. Your current balance is ${:.2f}.'.format(fresh_customer['balance']), 'danger')
+            flash('Insufficient funds', 'danger')
             return render_template('withdraw.html', customer=fresh_customer)
 
         new_balance = fresh_customer['balance'] - amount
