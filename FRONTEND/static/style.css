@@ -1,0 +1,20 @@
+/* Give body top-padding to avoid content hiding under the fixed-top navbar */
+body {
+    padding-top: 70px;
+    background-color: #f7f8fa;
+}
+
+/* Slightly wider balance display */
+.display-4 {
+    font-size: 3rem;
+}
+
+/* Footer style */
+.footer {
+    margin-top: 3rem;
+    padding: 1rem 0;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    color: #57606a;
+    font-size: 0.8rem;
+}
